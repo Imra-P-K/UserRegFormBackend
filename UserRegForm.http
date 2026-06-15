@@ -1,0 +1,6 @@
+@UserRegForm_HostAddress = http://localhost:5064
+
+GET {{UserRegForm_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

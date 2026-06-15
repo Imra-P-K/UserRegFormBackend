@@ -1,0 +1,13 @@
+# Visual Studio
+.vs/
+
+# ASP.NET Core
+bin/
+obj/
+
+# React
+node_modules/
+build/
+
+# VS Code
+.vscode/
