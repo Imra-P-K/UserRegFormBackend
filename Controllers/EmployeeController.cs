@@ -1,18 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using UserRegForm.Data;
 using UserRegForm.Model;
 
 namespace UserRegForm.Controllers
 {
-    //[Route("api/[controller]")]
     [Route("api/[controller]/[action]")]
-
     [ApiController]
     public class EmployeeController : ControllerBase
     {
@@ -21,9 +14,7 @@ namespace UserRegForm.Controllers
         public EmployeeController(AppDbContext context)
         {
             _context = context;
-
         }
-
 
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Employee>>> GetEmployees()
@@ -34,9 +25,12 @@ namespace UserRegForm.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<Employee>> GetEmployee(int id)
         {
-            var customer = await _context.Employee.FindAsync(id);
-            if (customer == null) return NotFound();
-            return customer;
+            var employee = await _context.Employee.FindAsync(id);
+
+            if (employee == null)
+                return NotFound();
+
+            return employee;
         }
 
         [HttpPost]
@@ -44,44 +38,50 @@ namespace UserRegForm.Controllers
         {
             _context.Employee.Add(employee);
             await _context.SaveChangesAsync();
-            return CreatedAtAction(nameof(GetEmployee), new { id = employee.Id }, employee);
+
+            return CreatedAtAction(nameof(GetEmployee),
+                new { id = employee.Id }, employee);
         }
 
         [HttpPut("{id}")]
         public async Task<IActionResult> PutEmployee(int id, Employee employee)
         {
-            if (id != employee.Id) return BadRequest();
+            if (id != employee.Id)
+                return BadRequest();
+
             _context.Entry(employee).State = EntityState.Modified;
+
             await _context.SaveChangesAsync();
+
             return NoContent();
         }
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteEmployee(int id)
         {
-            var customer = await _context.Employee.FindAsync(id);
-            if (customer == null) return NotFound();
+            var employee = await _context.Employee.FindAsync(id);
 
-            _context.Employee.Remove(customer);
+            if (employee == null)
+                return NotFound();
+
+            _context.Employee.Remove(employee);
+
             await _context.SaveChangesAsync();
+
             return NoContent();
         }
-        [HttpGet("{id}")] //get all
-        public async Task<ActionResult<cityDto>> GetFormData(int id)
-        {
-            var cities = await _context.city.ToListAsync();
 
-            var dto = new cityDto
+        // Dropdown Cities API
+        [HttpGet]
+        public async Task<ActionResult<cityDto>> GetFormData()
+        {
+            var cities = await _context.Cities.ToListAsync();
+
+            return Ok(new cityDto
             {
                 Form = new Employee(),
                 Cities = cities
-            };
-
-            return Ok(dto);
+            });
         }
     }
-
-
 }
-
-

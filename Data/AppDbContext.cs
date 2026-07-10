@@ -14,6 +14,7 @@ namespace UserRegForm.Data
         }
 
         public DbSet<Employee> Employee { get; set; }
-        public DbSet<city> city { get; set; }
+        //public DbSet<city> city { get; set; }
+        public DbSet<city> Cities { get; set; }
     }
 }
